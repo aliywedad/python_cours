@@ -1,0 +1,27 @@
+student_id,name,gender,city,age,math,physics,french,english,study_hours
+1,Aminata,F,Nouakchott,17,15.5,20.0,15.0,19.5,10
+2,Mohamed,M, nouadhibou,18,15.5,9.0,8.0,13.0,10
+3,Fatimetou,F,Rosso ,17,,9.0,6.0,9.5,2
+4,Sidi,M, kaédi,17,7.0,9.5,10.0,8.5,5
+5,Mariem,F,Nouadhibou,19,10.0,15.0,14.5,12.5,10
+6,Ahmed,M, kaédi,17 ans,15.0,20.0,14.0,18.5,12
+7,Khadijetou,F,NOUAKCHOTT,18,11.0,8.5,15.0,16.0,12
+8,Cheikh,M,Nouadhibou,18,11.0,,11.5,8.5,6
+9,Aicha,F,Nouakchott,18,6.5,14.0,10.5,9.0,5
+10,Oumar,M,NOUADHIBOU,,6.5,8.0,9.5,5.5,4
+11,Zeinabou,F,Rosso,19,6.5,14.5,12.5,5.5,9
+12,Brahim,M,Kiffa,19,,13.0,15.5,18.5,10
+13,Salma,F,Nouakchott,16,15.0,14.5,9.5,13.0,2
+5,Mariem,F,Nouadhibou,19,10.0,15.0,14.5,12.5,10
+14,Moussa,M,NOUAKCHOTT,17,9.0,13.5,9.5,13.0,9
+15,Lalla,F, kaédi,16,15.5,13.0,"12,5",10.5,6
+16,Yacoub,M, rosso,17,13.0,8.5,12.0,12.0,8
+17,Vatma,F,Rosso,17,15.5,13.5,15.0,13.0,3
+18,Abdallahi,M,Kiffa ,16,17.5,14.5,13.0,14.0,12
+19,Mariam,F,NOUAKCHOTT,19,25,9.0,11.0,15.5,7
+20,Isselmou,M, nouakchott,18,9.0,10.0,6.5,8.0,5
+21,Hawa,f,Nouakchott ,16,6.0,12.0,6.0,10.0,8
+22,Mamadou,M,Nouakchott ,18,8.0,16.5,11.0,13.0,5
+23,Coumba,F,Nouadhibou ,19,13.5,18.0,16.5,14.5,7
+24,Ely,M,NOUAKCHOTT,18,8.0,9.5,13.0,14.5,9
+16,Yacoub,M, rosso,17,13.0,8.5,12.0,12.0,8

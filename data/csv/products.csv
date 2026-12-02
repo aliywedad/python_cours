@@ -1,0 +1,13 @@
+product_id,product,category,unit_price
+P01,Rice 25 kg,Food,1150
+P02,Sugar 1 kg,Food,45
+P03,Green tea 500 g,Food,120
+P04,Cooking oil 5 L,Food,420
+P05,Milk powder 400 g,Food,160
+P06,Phone charger,Electronics,150
+P07,Earphones,Electronics,250
+P08,Solar lamp,Electronics,600
+P09,Notebook,School,25
+P10,Pen pack,School,40
+P11,Backpack,School,450
+P12,Soap pack,Home,90

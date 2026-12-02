@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The course has its own languages (menu in the header): no automatic browser translation. -->
+  <meta name="google" content="notranslate">
+  <title>Python for Data Analysis</title>
+  <meta name="description" content="Interactive Python course for beginners: from print() to data analysis with pandas. English, français, العربية.">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">Python for Data Analysis</span></a>
+    <nav class="header-nav">
+      <a href="#/" data-t="nav.plan">Plan</a>
+      <a href="#/data" data-t="nav.data">Data</a>
+      <select class="lang-select" translate="no"></select>
+      <span class="py-status" data-state="idle">Python</span>
+    </nav>
+    <div class="progress"><span></span></div>
+  </header>
+  <div id="app"></div>
+
+  <!-- Language first: it sets lang/dir on the page. -->
+  <script src="core/i18n.js?v=2"></script>
+  <!-- Course content: course.js = the plan; sessions/<lang>/*.js = each session. -->
+  <script src="course.js?v=2"></script>
+  <script src="data/datasets.js?v=2"></script>
+  <!-- Engine: you normally do not need to touch these. -->
+  <script src="core/md.js?v=2"></script>
+  <script src="core/mascots.js?v=2"></script>
+  <script src="core/editor.js?v=2"></script>
+  <script src="core/python.js?v=2"></script>
+  <script src="core/blocks.js?v=2"></script>
+  <script src="core/app.js?v=2"></script>
+</body>
+</html>
