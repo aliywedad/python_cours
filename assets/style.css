@@ -170,7 +170,17 @@ p { margin: .55em 0; }
 .md-table th, .md-table td { border-bottom: 1px solid var(--line); padding: 6px 12px; text-align: start; vertical-align: top; }
 .md-table th { background: var(--soft); }
 
-.continue { display: flex; align-items: center; gap: 16px; justify-content: center; padding: 24px 0; }
+.continue {
+  position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: nowrap;
+  margin-top: 24px; padding: 10px 12px; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+}
+.continue .btn-big { padding-block: 10px; flex: none; }
+.continue kbd { font: inherit; font-size: 13px; opacity: .7; margin-inline-start: 4px; }
+.step-jump {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; flex: 0 1 420px; min-width: 0; text-overflow: ellipsis; cursor: pointer;
+}
 .lesson-foot { margin-top: 30px; }
 .end { display: flex; gap: 16px; align-items: center; background: var(--green-soft); border-radius: var(--radius); padding: 18px; }
 .end h3 { font-size: 20px; }

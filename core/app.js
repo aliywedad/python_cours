@@ -114,18 +114,22 @@
 
   /* ---------------- session page ---------------- */
   let current = null;
-  async function session(id) {
+  async function session(id, start) {
     const s = C.sessions.find(x => x.id === id);
     if (!s) return home();
     app.innerHTML = '<main class="lesson"><p class="muted">' + T('lesson.loading') + '</p></main>';
     let got;
     try { got = await loadSession(s); }
     catch (e) { app.innerHTML = '<main class="lesson"><div class="b-error">' + esc(e.message) + '</div><p><a href="#/">' + T('lesson.back') + '</a></p></main>'; return; }
-    if (location.hash.slice(2) !== id) return;   // user navigated away meanwhile
-    render(s, got.def, got.fallback);
+    if (location.hash.replace(/^#\/?/, '').split('/')[0] !== id) return;   // user navigated away meanwhile
+    render(s, got.def, got.fallback, start);
   }
 
-  function render(s, def, fallback) {
+  const plain = t => String(t).replace(/[`*_]/g, '');
+  // Keep the step in the address (#/s01/9): reload or share the link to land on that step.
+  const setHash = (id, n) => { try { history.replaceState(null, '', '#/' + id + '/' + n); } catch (e) {} };
+
+  function render(s, def, fallback, start) {
     const pg = prog(s.id);
     const n = numOf(s);
     document.title = T('lesson.session') + ' ' + n + ' · ' + P(s.title) + ' · ' + P(C.short);
@@ -147,7 +151,7 @@
     def.parts.forEach((p, pi) => p.steps.forEach((st, si) => steps.push({part: pi, first: si === 0, st})));
     const total = steps.length;
     pg.total = total;
-    let seen = Math.min(Math.max(pg.seen || 1, 1), total);
+    let seen = Math.min(Math.max(start || pg.seen || 1, 1), total);
 
     app.innerHTML = '<main class="lesson">' +
       (fallback ? '<p class="fallback-note">' + T('lesson.fallback') + '</p>' : '') +
@@ -160,11 +164,14 @@
       '<button type="button" class="btn btn-ghost" data-act="reset">' + T('lesson.reset') + '</button></div>' +
       '<nav class="toc"><ol>' + def.parts.map((p, k) => '<li><a href="#" data-part="' + k + '"><span>' + (k + 1) + '</span>' + esc(p.title) + '</a></li>').join('') + '</ol></nav></div>' +
       '<div class="steps"></div>' +
-      '<div class="continue"><button type="button" class="btn btn-primary btn-big" data-act="next">' + T('lesson.continue') + '</button><span class="muted step-count"></span></div>' +
+      '<div class="continue"><select class="step-jump" aria-label="' + esc(T('lesson.goto')) + '" title="' + esc(T('lesson.goto')) + '">' +
+        steps.map((x, i) => '<option value="' + i + '">' + (i + 1) + ' / ' + total + ' · ' + (I18N.rtl ? '\u2067' : '\u2068') + esc(plain(x.st.title || T('lesson.review'))) + '\u2069</option>').join('') + '</select>' +
+        '<button type="button" class="btn btn-primary btn-big" data-act="next" title="' + esc(T('lesson.enterHint')) + '">' + T('lesson.continue') + ' <kbd>↵</kbd></button></div>' +
       '<footer class="lesson-foot" hidden></footer>' +
       '<div class="present-bar"><button type="button" class="btn" data-act="prev">' + (I18N.rtl ? '→' : '←') + '</button><span class="present-count"></span><button type="button" class="btn" data-act="pnext">' + (I18N.rtl ? '←' : '→') + '</button><button type="button" class="btn btn-ghost" data-act="exit">' + T('lesson.leave') + '</button></div>' +
       '</main>';
     const host = app.querySelector('.steps'), cont = app.querySelector('.continue'), foot = app.querySelector('.lesson-foot');
+    const jump = cont.querySelector('.step-jump'), nextBtn = cont.querySelector('[data-act="next"]');
 
     const nodes = steps.map((x, i) => {
       const sec = document.createElement('section');
@@ -195,13 +202,16 @@
       seen = Math.min(Math.max(upto, 1), total);
       pg.seen = Math.max(pg.seen || 0, seen); save();
       nodes.forEach((x, i) => { x.hidden = i >= seen; });
-      cont.hidden = seen >= total;
+      nextBtn.hidden = seen >= total;
       foot.hidden = seen < total;
-      cont.querySelector('.step-count').textContent = seen + ' / ' + total;
+      jump.value = String(seen - 1);
+      setHash(s.id, seen);
       updateBar();
       if (target != null) nodes[target].scrollIntoView({behavior: 'smooth', block: 'start'});
     }
     show(seen);
+    // The step menu: jump straight to any step (the steps before it are shown, the ones after are hidden).
+    jump.addEventListener('change', () => { const i = +jump.value; show(i + 1, i); jump.blur(); });
 
     // Presentation mode
     let pIndex = 0;
@@ -210,6 +220,7 @@
       nodes.forEach((x, k2) => { x.hidden = false; x.classList.toggle('current', k2 === pIndex); });
       app.querySelector('.present-count').textContent = (pIndex + 1) + ' / ' + total;
       pg.seen = Math.max(pg.seen || 0, pIndex + 1); save();
+      setHash(s.id, pIndex + 1);
       scrollTo(0, 0);
     };
     const enterPresent = () => { document.body.classList.add('presenting'); present(Math.max(0, seen - 1)); };
@@ -220,7 +231,14 @@
     };
     const fwd = I18N.rtl ? 'ArrowLeft' : 'ArrowRight', back = I18N.rtl ? 'ArrowRight' : 'ArrowLeft';
     current.key = e => {
-      if (!document.body.classList.contains('presenting')) return;
+      if (!document.body.classList.contains('presenting')) {
+        // Enter = Continue, unless the student is typing code or using a button, link or menu.
+        if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !nextBtn.hidden &&
+            !e.target.closest('textarea, input, select, button, a, [contenteditable]')) {
+          e.preventDefault(); show(seen + 1, seen);
+        }
+        return;
+      }
       if (/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; }
       if (e.key === fwd || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); present(pIndex + 1); }
       else if (e.key === back || e.key === 'PageUp') { e.preventDefault(); present(pIndex - 1); }
@@ -250,7 +268,7 @@
         setTimeout(() => { delete a.dataset.sure; a.textContent = T('lesson.reset'); }, 3000);
       }
     });
-    scrollTo(0, 0);
+    if (start) nodes[seen - 1].scrollIntoView({block: 'start'}); else scrollTo(0, 0);
   }
 
   addEventListener('keydown', e => current && current.key && current.key(e));
@@ -270,7 +288,7 @@
     const h = location.hash.replace(/^#\/?/, '');
     if (!h) home();
     else if (h === 'data') data();
-    else session(h);
+    else { const [id, n] = h.split('/'); session(id, parseInt(n, 10) || 0); }
   }
   addEventListener('hashchange', route);
   if (Blocks.PROF) document.body.classList.add('prof');

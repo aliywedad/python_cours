@@ -11,7 +11,7 @@ cd course
 ```
 
 The server tells browsers to check for new versions, so your edits appear on the next reload.
-If you change files in `core/` or `assets/` and a browser still shows the old version, raise the `?v=2` number in `index.html`.
+If you change files in `core/` or `assets/` and a browser still shows the old version, raise the `?v=3` number in `index.html`.
 
 Python needs **internet the first time** it loads (about 15 s). The browser caches it after that.
 
@@ -20,6 +20,9 @@ Python needs **internet the first time** it loads (about 15 s). The browser cach
 | `index.html` | the language chosen in the header menu (remembered) |
 | `index.html?lang=fr` (or `en`, `ar`) | force a language |
 | `index.html?prof#/s01` | **teacher mode**: solutions appear at once and teacher notes become visible |
+| `index.html#/s01/9` | open class 2 directly at step 9 (the address changes as you move, so you can copy it) |
+
+In a class, the **Continue** bar stays at the bottom of the screen: click it or press **Enter**. The menu next to it (`9 / 21 · …`) jumps straight to any step.
 
 Without `?prof`, a student sees the **Show solution** button only after 2 failed checks.
 Progress and code are saved in each browser (localStorage), separately for each language.
