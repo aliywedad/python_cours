@@ -306,6 +306,9 @@ p { margin: .55em 0; }
 .exercise .cell-bar { border-top: 1px solid var(--line); }
 .ex-results { list-style: none; margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: 15px; }
 .ex-results li { padding-inline-start: 26px; position: relative; }
+.ex-results code { white-space: pre; display: inline-block; vertical-align: top; line-height: 1.35; direction: ltr; unicode-bidi: isolate; }
+.md-pre { margin: 6px 0 12px; padding: 10px 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font: 15px/1.4 var(--mono, ui-monospace, Menlo, Consolas, monospace); white-space: pre; overflow-x: auto; text-align: left; }
+.io-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 2px; }
 .ex-results li.good::before { content: "✓"; position: absolute; inset-inline-start: 4px; color: var(--green); font-weight: 800; }
 .ex-results li.bad::before { content: "✗"; position: absolute; inset-inline-start: 4px; color: var(--red); font-weight: 800; }
 .ex-results li.win { display: flex; gap: 10px; align-items: center; padding: 8px 10px; margin-top: 6px; background: var(--green-soft); border-radius: 8px; }

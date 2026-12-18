@@ -16,7 +16,7 @@
   const job = f => { const r = tail.then(f); tail = r.catch(() => {}); return r; };
 
   const SETUP = [
-    'import os, sys, io, base64, builtins, warnings',
+    'import os, sys, io, base64, builtins, warnings, contextlib',
     "os.environ['MPLBACKEND'] = 'agg'",
     "warnings.filterwarnings('ignore')",
     'import js',
@@ -55,6 +55,29 @@
     '    return ["text", repr(v)]',
     'def _ds_new_ns():',
     '    return {"__name__": "__main__", "__builtins__": builtins}',
+    // Judge-style tests: run the student's code again with other inputs, in a fresh namespace.
+    'def _ds_run_code(code, inputs):',
+    '    feed = [str(x) for x in inputs]',
+    '    def _inp(prompt=""):',
+    '        if not feed: raise EOFError("input() was called more times than there are input lines")',
+    '        return feed.pop(0)',
+    '    g = _ds_new_ns()',
+    '    g["input"] = _inp',
+    '    buf = io.StringIO()',
+    '    err = None',
+    '    with contextlib.redirect_stdout(buf):',
+    '        try:',
+    '            exec(code, g)',
+    '        except Exception as e:',
+    '            err = type(e).__name__ + ": " + str(e)',
+    '    return buf.getvalue(), err',
+    'def _ds_norm(s):',
+    '    return "\\n".join(l.rstrip() for l in str(s).strip("\\n").split("\\n"))',
+    'def _ds_show(s):',
+    '    lines = _ds_norm(s).split("\\n")',
+    '    if len(lines) > 12: lines = lines[:12] + ["…"]',
+    '    s = "\\n".join(lines).replace("`", "\'")',
+    '    return "`" + s + "`" if s.strip() else js.I18N.t("ex.testNothing")',
     'def _ds_check_setup(ns, output, code):',
     '    ns["OUTPUT"] = output',
     '    ns["CODE"] = code',
@@ -63,6 +86,19 @@
     '    def check(cond, message):',
     '        ns["_ds_results"].append([bool(cond), str(message)])',
     '    ns["check"] = check',
+    '    count = [0]',
+    '    def TEST(inputs, expected):',
+    '        count[0] += 1',
+    '        out, err = _ds_run_code(code, inputs)',
+    '        shown = "`" + ", ".join(str(x) for x in inputs) + "`" if inputs else "—"',
+    '        ok = err is None and _ds_norm(out) == _ds_norm(expected)',
+    '        if ok: msg = js.I18N.t("ex.testOk", count[0], shown)',
+    '        elif err: msg = js.I18N.t("ex.testErr", count[0], shown, err)',
+    '        else: msg = js.I18N.t("ex.testBad", count[0], shown, _ds_show(expected), _ds_show(out))',
+    '        check(ok, msg)',
+    '        return ok',
+    '    ns["TEST"] = TEST',
+    '    ns["RUN"] = lambda *inputs: _ds_run_code(code, inputs)[0]',
     'def _ds_results(ns):',
     '    return [list(r) for r in ns.get("_ds_results", [])]'
   ].join('\n');
@@ -161,7 +197,9 @@
 
   /* Exercise check: run the student's code in a fresh namespace, then the
      teacher's checks. Checks call check(condition, "message") and can read
-     OUTPUT (everything the code printed) and CODE (the student's code). */
+     OUTPUT (everything the code printed) and CODE (the student's code).
+     TEST([inputs], "expected output") runs the code again with other inputs
+     and compares what it prints (spaces at the end of a line are ignored). */
   async function check(code, checks, opts = {}) {
     const py = await load();
     const ns = py.globals.get('_ds_new_ns')();

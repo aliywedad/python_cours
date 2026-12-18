@@ -1,395 +1,415 @@
-/* TP 1 · Valeurs, texte, listes et boucles — Français */
+/* TP 1 · Motifs et algorithmes (séances 1, 2, 3, 5) — Français */
 (function () {
   const {text, exercise, note, teacher, py} = B;
 
   Course.session({
     id: 'tp1',
-    intro: "Pas de nouveau cours aujourd’hui : **14 problèmes** à résoudre seuls, du plus facile au plus difficile, sur les séances 1, 2, 3 et 5. L’ordinateur vérifie chaque réponse.",
-    goals: ["utiliser variables, opérateurs (`//`, `%`, `**`) et types sans aide", "nettoyer, découper et construire du texte, et l’afficher avec des f-strings", "lire des valeurs avec `input()` et les convertir", "parcourir des listes avec `for`, et calculer totaux, listes et statistiques avec des accumulateurs"],
+    intro: "Pas de nouveau cours aujourd’hui : **14 programmes** à écrire seuls, du plus facile au plus difficile. Chaque programme lit ses données avec `input()` et doit afficher **exactement** la sortie attendue. L’ordinateur le teste comme un juge en ligne.",
+    goals: ["transformer un dessin (un triangle, une pyramide…) en boucle et en formule", "lire des données avec `input()` et les convertir", "construire des chaînes et des nombres pas à pas avec des accumulateurs", "utiliser `//` et `%` pour découper des nombres, des octets et des lettres"],
     parts: [
       {title: "Avant de commencer", steps: [
         {title: "Comment marche ce TP", blocks: [
-          text("Ce TP a **14 exercices**, du plus facile au plus difficile :",
+          text("Chaque exercice est un petit problème, comme sur les sites de concours de programmation :",
+               "- **Entrée** : ce que votre programme lit avec `input()`, une ligne à la fois ;",
+               "- **Sortie** : ce qu’il doit afficher, exactement ;",
+               "- un **exemple** d’entrée et de sortie.",
+               "Appuyez sur **▶ Exécuter** pour essayer votre programme sur l’exemple. Appuyez sur **Vérifier** : votre programme est relancé sur **4 tests** (l’exemple + 3 entrées cachées). Pour chaque test vous voyez ✓ ou ✗, et ce qui était attendu.",
                "- ★ exercices 1–5 : une idée à la fois",
-               "- ★★ exercices 6–10 : deux idées ensemble",
-               "- ★★★ exercices 11–14 : de petits vrais programmes",
-               "Pour chaque exercice : lisez la consigne, écrivez votre code, appuyez sur **▶ Exécuter** pour le tester, puis sur **Vérifier**. La liste de contrôle dit ce qui est juste et ce qui manque encore."),
-          note('ele', "Bloqué ? Appuyez sur **Indice**. Après 2 vérifications ratées, vous pouvez afficher la solution. Cherchez d’abord : on apprend en cherchant, pas en lisant la réponse.",
-                    "Le menu en bas de l’écran va directement à n’importe quel exercice. Votre code est gardé dans ce navigateur."),
-          note('bug', "Une erreur n’est pas un échec. Lisez la **dernière ligne** du message : elle nomme le problème (`NameError`, `TypeError`…), et le numéro de ligne montre où."),
-          teacher("Rythme conseillé (1h30) : les ★ pendant les 30 premières minutes, les ★★ pendant les 40 suivantes, les ★★★ à la fin ou à la maison.",
-                  "L’exercice 11 introduit `.split()` (pas vu en cours) : expliquez-le en une minute si besoin. Aucun exercice n’a besoin de `if`.")
+               "- ★★ exercices 6–10 : deux boucles ou une liste",
+               "- ★★★ exercices 11–14 : de vrais algorithmes"),
+          note('ele', "Utilisez `input()` **sans** question à l’intérieur : les tests donnent seulement les valeurs. Les espaces en **fin** de ligne sont ignorés, mais les espaces au **début** comptent.",
+                    "Méthode pour les motifs : dessinez-le sur papier, numérotez les lignes, comptez les espaces et les étoiles de la ligne `i`, trouvez la formule, puis codez."),
+          note('bug', "Votre programme doit marcher pour **toutes** les entrées, pas seulement l’exemple : ne tapez jamais la réponse, calculez-la à partir de `n`."),
+          teacher("Seules les séances 1, 2, 3 et 5 sont nécessaires : `input`, `int`, `str`, `+ * // %`, répétition de chaînes, `for` + `range` (avec un pas), accumulateurs, listes. Pas de `if`.",
+                  "Rythme conseillé (1h30) : les ★ pendant les 30 premières minutes, les ★★ pendant les 40 suivantes, les ★★★ à la fin ou à la maison.")
         ]}
       ]},
 
       {title: "Niveau ★ · Une idée à la fois", steps: [
-        {title: "Calculer avec des décimaux", blocks: [
-          exercise({title: "La route de Nouadhibou", level: 1,
-            task: ["Quatre amis vont en voiture de Nouakchott à Nouadhibou : **470 km**. La voiture consomme **7 litres aux 100 km**, et un litre coûte **49,6 MRU** (en Python : `49.6`).",
-                   "Calculez `litres` (le carburant du voyage), `cost` (le prix total) et `per_person` (chaque ami paie la même part).",
-                   "Affichez la part avec **2 décimales**, comme : `Chaque ami paie 123.45 MRU`"],
-            starter: "distance = 470        # km\nconsumption = 7       # litres aux 100 km\nprice = 49.6          # MRU par litre\nfriends = 4\n",
+        {title: "Répéter une chaîne dans une boucle", blocks: [
+          exercise({title: "Triangle d’étoiles", level: 1,
+            task: ["Dessinez un triangle de `*` de `n` lignes : la ligne 1 a 1 étoile, la ligne 2 en a 2… la ligne `n` en a `n`.",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 20)",
+                   "**Sortie:** `n` lignes d’étoiles",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n*\n**\n***\n****\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
-              check(abs(litres - 32.9) < 1e-6, "litres vaut 32.9 (7 litres par tranche de 100 km)")
-              check(abs(cost - 1631.84) < 1e-6, "cost vaut 1631.84")
-              check(abs(per_person - 407.96) < 1e-6, "per_person vaut 407.96")
-              check("407.96" in OUTPUT, "La part est affichée avec 2 décimales : 407.96")`,
-            hint: "« Aux 100 km » : multipliez par la consommation, puis divisez par 100. Ensuite litres × prix, puis ÷ amis. Dans une f-string, `{per_person:.2f}` donne 2 décimales.",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4"], "*\n**\n***\n****")
+              TEST(["1"], "*")
+              TEST(["6"], "*\n**\n***\n****\n*****\n******")
+              TEST(["3"], "*\n**\n***")`,
+            hint: "`\"*\" * 3` donne `***`. Bouclez avec `range(1, n + 1)` pour que `i` aille de 1 à `n`.",
             solution: py`
-              distance = 470
-              consumption = 7
-              price = 49.6
-              friends = 4
-              litres = distance * consumption / 100
-              cost = litres * price
-              per_person = cost / friends
-              print(f"Chaque ami paie {per_person:.2f} MRU")`})
+              n = int(input())
+              for i in range(1, n + 1):
+                  print("*" * i)`})
         ]},
-        {title: "Octets et tailles (séance 1)", blocks: [
-          exercise({title: "Combien de photos sur une clé USB ?", level: 1,
-            task: ["Une clé USB contient **16 Go**. Une photo de téléphone pèse **3 Mo**. Souvenez-vous de la séance 1 : **1 Go = 1024 Mo**.",
-                   "Calculez `total_mb` (la taille de la clé en Mo), `photos` (combien de photos **entières** tiennent) et `left_mb` (les Mo qui restent).",
-                   "Ne tapez pas les résultats vous-même : Python les calcule, avec `//` et `%`. Puis affichez-les."],
-            starter: "key_gb = 16\nphoto_mb = 3\n",
+        {title: "Compter à rebours avec range()", blocks: [
+          exercise({title: "Triangle à l’envers", level: 1,
+            task: ["Le même triangle, à l’envers : la première ligne a `n` étoiles, la dernière en a 1.",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 20)",
+                   "**Sortie:** `n` lignes d’étoiles, de `n` jusqu’à 1",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n****\n***\n**\n*\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
-              check(total_mb == 16384, "total_mb vaut 16384 (16 × 1024)")
-              check(photos == 5461, "photos vaut 5461")
-              check(left_mb == 1, "left_mb vaut 1")
-              check("16384" not in CODE and "5461" not in CODE, "Les résultats sont calculés par Python, pas tapés")
-              check("//" in CODE and "%" in CODE, "Vous avez utilisé // et %")`,
-            hint: "D’abord `total_mb = key_gb * 1024`. Ensuite `//` donne le nombre de photos entières, et `%` ce qui reste.",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4"], "****\n***\n**\n*")
+              TEST(["1"], "*")
+              TEST(["7"], "*******\n******\n*****\n****\n***\n**\n*")
+              TEST(["2"], "**\n*")`,
+            hint: "`range(n, 0, -1)` compte `n, n-1, … 1` : le troisième nombre est le pas, ici −1.",
             solution: py`
-              key_gb = 16
-              photo_mb = 3
-              total_mb = key_gb * 1024
-              photos = total_mb // photo_mb
-              left_mb = total_mb % photo_mb
-              print(total_mb, "Mo")
-              print(f"{photos} photos, {left_mb} Mo restants")`})
+              n = int(input())
+              for i in range(n, 0, -1):
+                  print("*" * i)`})
         ]},
-        {title: "Division entière et reste", blocks: [
-          exercise({title: "Rendre la monnaie avec le moins de billets", level: 1,
-            task: ["Une boutique doit rendre `amount` MRU avec des billets de **1000, 500, 200 et 100**, toujours le plus gros billet d’abord.",
-                   "Calculez `n1000`, `n500`, `n200`, `n100` (combien de billets de chaque sorte) et `rest` (ce qu’il reste à rendre en pièces).",
-                   "Votre code doit marcher pour **n’importe quel** montant : le correcteur le testera aussi avec un autre montant. Utilisez seulement `//` et `%`."],
-            starter: "amount = 2780\n",
+        {title: "Les espaces comptent aussi", blocks: [
+          exercise({title: "Triangle aligné à droite", level: 1,
+            task: ["Dessinez le triangle de l’exercice 1, mais collé à **droite** : chaque ligne commence par des espaces pour que toutes les lignes finissent dans la même colonne.",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 20)",
+                   "**Sortie:** `n` lignes : des espaces, puis des étoiles",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n   *\n  **\n ***\n****\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
-              check([n1000, n500, n200, n100] == [2, 1, 1, 0], "2780 MRU = 2 × 1000, 1 × 500, 1 × 200, 0 × 100")
-              check(rest == 80, "rest vaut 80")
-              other = {"print": lambda *a, **k: None}
-              try:
-                  exec(CODE.replace("2780", "3950", 1), other)
-                  same = [other.get(k) for k in ("n1000", "n500", "n200", "n100", "rest")] == [3, 1, 2, 0, 50]
-              except Exception:
-                  same = False
-              check(same, "Avec amount = 3950, votre code trouve aussi 3 × 1000, 1 × 500, 2 × 200, 0 × 100 et 50 de reste")`,
-            hint: "`amount // 1000` est le nombre de billets de 1000. `amount % 1000` est ce qu’il reste à rendre : continuez avec lui pour les billets de 500, etc.",
-            explain: "On peut réutiliser la même variable : `amount = amount % 1000` ne garde que le reste. L’idée « diviser, garder le reste, continuer » sert partout : secondes → heures/minutes, centimètres → mètres…",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4"], "   *\n  **\n ***\n****")
+              TEST(["1"], "*")
+              TEST(["6"], "     *\n    **\n   ***\n  ****\n *****\n******")
+              TEST(["2"], " *\n**")`,
+            hint: "Sur la ligne `i` il y a `n - i` espaces, puis `i` étoiles. Les chaînes s’additionnent : `\" \" * 2 + \"*\" * 3`.",
             solution: py`
-              amount = 2780
-              n1000 = amount // 1000
-              amount = amount % 1000
-              n500 = amount // 500
-              amount = amount % 500
-              n200 = amount // 200
-              amount = amount % 200
-              n100 = amount // 100
-              rest = amount % 100
-              print(n1000, "x 1000,", n500, "x 500,", n200, "x 200,", n100, "x 100")
-              print("Pièces :", rest, "MRU")`})
+              n = int(input())
+              for i in range(1, n + 1):
+                  print(" " * (n - i) + "*" * i)`})
         ]},
-        {title: "Les lettres sont des nombres (séance 1)", blocks: [
-          exercise({title: "La lettre P en binaire", level: 1,
-            task: ["En séance 1, vous avez vu que chaque caractère est rangé comme un **nombre**, et chaque nombre comme des **bits**.",
-                   "Pour la lettre de `letter`, calculez `code` (son nombre, avec `ord`), `bits` (ce nombre en binaire, **sans** le `0b` du début) et `size` (combien de bits).",
-                   "Affichez une ligne, comme : `A → 65 → 1000001 (7 bits)`"],
-            starter: "letter = \"P\"\n",
+        {title: "Construire une chaîne pas à pas", blocks: [
+          exercise({title: "Escalier de chiffres", level: 1,
+            task: ["Chaque ligne ajoute le nombre suivant à la fin de la ligne d’avant : `1`, puis `12`, puis `123`…",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 9)",
+                   "**Sortie:** `n` lignes",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n5\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n1\n12\n123\n1234\n12345\n```"],
+            inputs: ["5"],
+            starter: "n = int(input())\nline = \"\"\n",
             check: py`
-              check(code == 80, "code vaut 80 (ord donne le nombre de la lettre)")
-              check(bits == "1010000", "bits vaut \"1010000\", sans 0b")
-              check(size == 7, "size vaut 7")
-              check("1010000" in OUTPUT and "0b" not in OUTPUT, "Le nombre binaire est affiché sans 0b")
-              check("1010000" not in CODE, "bits est calculé par Python, pas tapé")`,
-            hint: "`bin(80)` donne le **texte** `\"0b1010000\"`. Une tranche `[2:]` garde tout à partir de la position 2 : elle enlève les 2 premiers caractères. `len` compte les bits.",
-            explain: "Essayez d’autres lettres : `\"a\"` (97) n’est pas `\"A\"` (65). Pour l’ordinateur, minuscules et majuscules sont des nombres différents : c’est pour cela que `\"Nouakchott\" == \"nouakchott\"` vaut False.",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["5"], "1\n12\n123\n1234\n12345")
+              TEST(["1"], "1")
+              TEST(["9"], "1\n12\n123\n1234\n12345\n123456\n1234567\n12345678\n123456789")
+              TEST(["3"], "1\n12\n123")`,
+            hint: "Gardez une chaîne `line` qui grandit : `line = line + str(i)`. `str` transforme le nombre en texte pour pouvoir le coller.",
+            explain: "`1 + 2` vaut `3`, mais `\"1\" + \"2\"` vaut `\"12\"` : le même `+` additionne les nombres et colle le texte.",
             solution: py`
-              letter = "P"
-              code = ord(letter)
-              bits = bin(code)[2:]
-              size = len(bits)
-              print(f"{letter} → {code} → {bits} ({size} bits)")`})
+              n = int(input())
+              line = ""
+              for i in range(1, n + 1):
+                  line = line + str(i)
+                  print(line)`})
         ]},
-        {title: "Nettoyer du texte et f-strings (séance 3)", blocks: [
-          exercise({title: "Une fiche élève propre", level: 1,
-            task: ["Un formulaire d’inscription a été rempli trop vite : les trois valeurs ci-dessous sont du **texte**, avec des espaces en trop et de mauvaises majuscules.",
-                   "Créez `first_name` (première lettre en majuscule, le reste en minuscules), `last_name` (tout en MAJUSCULES) et `age` : l’âge en 2026, sous forme de **nombre**.",
-                   "Affichez la fiche sur une ligne : `Fiche : Fatimetou SIDI, 17 ans`"],
-            starter: "first = \"  fATIMETOU \"\nlast = \"sidi   \"\nbirth = \" 2009 \"\n",
+        {title: "Octets et tailles (séance 1) avec // et %", blocks: [
+          exercise({title: "Des octets aux GB, MB et KB", level: 1,
+            task: ["Une taille de fichier est donnée en **octets**. Écrivez-la en GB, MB, KB et octets, comme un ordinateur. Souvenez-vous de la séance 1 : 1 KB = 1024 B, 1 MB = 1024 KB, 1 GB = 1024 MB. (En français : Go, Mo, Ko ; on garde ici les symboles anglais.)",
+                   "**Entrée:** un nombre entier : la taille en octets",
+                   "**Sortie:** une ligne : `GB MB KB B`, avec les unités, comme dans l’exemple",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n5000000\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n0 GB 4 MB 786 KB 832 B\n```"],
+            inputs: ["5000000"],
+            starter: "size = int(input())\n",
             check: py`
-              check(first_name == "Fatimetou", "first_name vaut \"Fatimetou\" (sans espaces, seul le F en majuscule)")
-              check(last_name == "SIDI", "last_name vaut \"SIDI\"")
-              check(type(age) == int and age == 17, "age est le nombre 17 (int), pas le texte \"17\"")
-              check("Fatimetou SIDI" in OUTPUT and "17" in OUTPUT, "La fiche est affichée : Fatimetou SIDI, 17…")`,
-            hint: "Les méthodes s’enchaînent : `first.strip().title()`. Pour l’âge, convertissez le texte avec `int(...)` avant la soustraction.",
+              TEST(["5000000"], "0 GB 4 MB 786 KB 832 B")
+              TEST(["1024"], "0 GB 0 MB 1 KB 0 B")
+              TEST(["3221225473"], "3 GB 0 MB 0 KB 1 B")
+              TEST(["999"], "0 GB 0 MB 0 KB 999 B")`,
+            hint: "Comme rendre la monnaie : `//` donne combien de GB, `%` ce qui reste ; continuez avec le reste pour les MB, puis les KB.",
             solution: py`
-              first = "  fATIMETOU "
-              last = "sidi   "
-              birth = " 2009 "
-              first_name = first.strip().title()
-              last_name = last.strip().upper()
-              age = 2026 - int(birth.strip())
-              print(f"Fiche : {first_name} {last_name}, {age} ans")`})
+              size = int(input())
+              gb = size // (1024 * 1024 * 1024)
+              size = size % (1024 * 1024 * 1024)
+              mb = size // (1024 * 1024)
+              size = size % (1024 * 1024)
+              kb = size // 1024
+              b = size % 1024
+              print(gb, "GB", mb, "MB", kb, "KB", b, "B")`})
         ]}
       ]},
 
-      {title: "Niveau ★★ · Deux idées ensemble", steps: [
-        {title: "Découper et remplacer du texte", blocks: [
-          exercise({title: "Mettre en forme un numéro de téléphone", level: 2,
-            task: ["Un numéro de téléphone a été copié avec des espaces et l’indicatif `+222` : il est dans `raw`.",
-                   "Créez `digits` (seulement les chiffres : ni espaces, ni `+`), puis `local` (les 8 chiffres **après** l’indicatif `222`), puis `pretty` : le numéro local écrit par paires, comme `12 34 56 78`.",
-                   "Affichez `pretty`. C’est Python qui doit le construire : ne tapez pas le numéro vous-même."],
-            starter: "raw = \" +222 36 45 12 78 \"\n",
-            check: py`
-              check(digits == "22236451278", "digits vaut \"22236451278\" (ni espaces, ni +)")
-              check(local == "36451278", "local vaut \"36451278\" (les 8 chiffres après 222)")
-              check(pretty == "36 45 12 78", "pretty vaut \"36 45 12 78\"")
-              check("36451278" not in CODE and "36 45 12 78" not in CODE.replace(raw, ""), "Le numéro est construit avec des tranches, pas tapé")
-              check("36 45 12 78" in OUTPUT, "pretty est affiché")`,
-            hint: "`.replace(\" \", \"\")` enlève tous les espaces. L’indicatif a 3 chiffres : le numéro local commence donc à la position 3, `digits[3:]`. Pour `pretty`, collez 4 tranches de 2 chiffres avec `\" \"` entre elles.",
-            solution: py`
-              raw = " +222 36 45 12 78 "
-              digits = raw.replace(" ", "").replace("+", "")
-              local = digits[3:]
-              pretty = local[0:2] + " " + local[2:4] + " " + local[4:6] + " " + local[6:8]
-              print(pretty)`})
-        ]},
-        {title: "Caractères et octets dans une boucle", blocks: [
-          exercise({title: "Pourquoi le texte arabe est-il plus lourd ?", level: 2,
-            task: ["Séance 1 : `len(word)` compte les **caractères**, alors que `len(word.encode(\"utf-8\"))` compte les **octets**. Une lettre latine prend 1 octet ; `é` et une lettre arabe en prennent 2.",
-                   "Avec une boucle `for`, affichez une ligne par mot, comme : `été : 3 caractères, 5 octets`",
-                   "Additionnez-les dans `total_chars` et `total_bytes`, et affichez les deux totaux à la fin."],
-            starter: "words = [\"Python\", \"café\", \"مرحبا\", \"Nouakchott\"]\ntotal_chars = 0\ntotal_bytes = 0\n",
+      {title: "Niveau ★★ · Deux boucles, des listes", steps: [
+        {title: "Un motif avec une formule", blocks: [
+          exercise({title: "Pyramide", level: 2,
+            task: ["Dessinez une pyramide centrée de `n` lignes. La ligne 1 a 1 étoile, la ligne 2 en a 3, la ligne 3 en a 5… (toujours 2 de plus).",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 20)",
+                   "**Sortie:** `n` lignes : la pyramide",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n   *\n  ***\n *****\n*******\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
               check("for " in CODE, "Vous avez utilisé une boucle for")
-              lines = OUTPUT.split("\n")
-              ok = True
-              for w in ["Python", "café", "مرحبا", "Nouakchott"]:
-                  ok = ok and any(w in l and str(len(w)) in l and str(len(w.encode("utf-8"))) in l for l in lines)
-              check(ok, "Une ligne par mot, avec ses caractères et ses octets")
-              check(total_chars == 25, "total_chars vaut 25")
-              check(total_bytes == 31, "total_bytes vaut 31")`,
-            hint: "Dans la boucle, calculez les deux nombres pour **un** mot, affichez-les, puis ajoutez-les aux totaux. Les totaux sont créés **avant** la boucle.",
-            explain: "`مرحبا` a 5 caractères mais 10 octets. C’est pourquoi un fichier de texte arabe est environ deux fois plus gros que le même nombre de lettres latines.",
+              TEST(["4"], "   *\n  ***\n *****\n*******")
+              TEST(["1"], "*")
+              TEST(["6"], "     *\n    ***\n   *****\n  *******\n *********\n***********")
+              TEST(["2"], " *\n***")`,
+            hint: "Faites un petit tableau sur papier : ligne `i` → combien d’espaces ? combien d’étoiles ? Vous trouverez `n - i` espaces et `2 * i - 1` étoiles.",
+            explain: "La méthode compte plus que le code : dessiner le motif, compter, trouver la formule, puis écrire la boucle. Ça marche pour tous les motifs.",
             solution: py`
-              words = ["Python", "café", "مرحبا", "Nouakchott"]
-              total_chars = 0
-              total_bytes = 0
-              for word in words:
-                  n_chars = len(word)
-                  n_bytes = len(word.encode("utf-8"))
-                  print(f"{word} : {n_chars} caractères, {n_bytes} octets")
-                  total_chars = total_chars + n_chars
-                  total_bytes = total_bytes + n_bytes
-              print("Total :", total_chars, "caractères,", total_bytes, "octets")`})
+              n = int(input())
+              for i in range(1, n + 1):
+                  print(" " * (n - i) + "*" * (2 * i - 1))`})
         ]},
-        {title: "Construire une chaîne dans une boucle", blocks: [
-          exercise({title: "Un code secret", level: 2,
-            task: ["Une très vieille façon de cacher un mot : remplacer chaque lettre par la **suivante** dans l’alphabet (A → B, B → C…). Avec `ord` et `chr` c’est facile : `chr(ord(\"A\") + 1)` vaut `\"B\"`.",
-                   "Avec une boucle `for` sur `word`, construisez `secret` : il commence vide `\"\"` et reçoit une lettre de plus à chaque tour. Affichez-le.",
-                   "Puis décodez-le : construisez `back` à partir de `secret` avec le décalage inverse. `back` doit redonner le mot de départ."],
-            starter: "word = \"HAL\"\nsecret = \"\"\n",
+        {title: "Une boucle dans une boucle", blocks: [
+          exercise({title: "Grille de multiplication", level: 2,
+            task: ["Affichez la grille de multiplication de taille `n` : la ligne `i` contient `i×1, i×2, … i×n`, séparés par un espace. (Les espaces en fin de ligne sont ignorés.)",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 12)",
+                   "**Sortie:** `n` lignes de `n` nombres",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
               check("for " in CODE, "Vous avez utilisé une boucle for")
-              check(secret == "IBM", "secret vaut \"IBM\"")
-              check(back == "HAL", "back redonne \"HAL\"")
-              check("IBM" not in CODE, "secret est construit par la boucle, pas tapé")`,
-            hint: "Un accumulateur, mais avec du texte : `secret = secret + chr(ord(letter) + 1)`. Pour `back`, repartez de `\"\"` et utilisez `- 1`.",
-            explain: "HAL est l’ordinateur d’un célèbre film de 1968. Décalez chaque lettre d’un cran et vous obtenez IBM. L’auteur a toujours dit que c’était une coïncidence !",
+              TEST(["4"], "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16")
+              TEST(["1"], "1")
+              TEST(["6"], "1 2 3 4 5 6\n2 4 6 8 10 12\n3 6 9 12 15 18\n4 8 12 16 20 24\n5 10 15 20 25 30\n6 12 18 24 30 36")
+              TEST(["3"], "1 2 3\n2 4 6\n3 6 9")`,
+            hint: "La boucle du dehors fait les lignes (`i`), celle du dedans les nombres d’une ligne (`j`). Construisez la ligne dans une chaîne `row`, remise à `\"\"` à chaque ligne, et affichez-la après la boucle du dedans.",
             solution: py`
-              word = "HAL"
+              n = int(input())
+              for i in range(1, n + 1):
+                  row = ""
+                  for j in range(1, n + 1):
+                      row = row + str(i * j) + " "
+                  print(row)`})
+        ]},
+        {title: "Un compteur qui continue", blocks: [
+          exercise({title: "Le triangle de Floyd", level: 2,
+            task: ["Écrivez les nombres 1, 2, 3… en triangle : 1 nombre sur la ligne 1, 2 nombres sur la ligne 2, et ainsi de suite. On ne recommence jamais à compter.",
+                   "**Entrée:** un nombre entier `n` : le nombre de lignes (1 ≤ n ≤ 15)",
+                   "**Sortie:** `n` lignes, nombres séparés par un espace",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n1\n2 3\n4 5 6\n7 8 9 10\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\nk = 1\n",
+            check: py`
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4"], "1\n2 3\n4 5 6\n7 8 9 10")
+              TEST(["1"], "1")
+              TEST(["6"], "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21")
+              TEST(["2"], "1\n2 3")`,
+            hint: "Encore deux boucles, mais le compteur `k` est créé **avant** les deux boucles et jamais remis à zéro : `k = k + 1` après chaque nombre.",
+            solution: py`
+              n = int(input())
+              k = 1
+              for i in range(1, n + 1):
+                  row = ""
+                  for j in range(i):
+                      row = row + str(k) + " "
+                      k = k + 1
+                  print(row)`})
+        ]},
+        {title: "Parcourir les caractères d’un texte", blocks: [
+          exercise({title: "Retourner un nombre", level: 2,
+            task: ["Un nombre est lu **comme du texte**. Affichez-le à l’envers (gardez les zéros : `1000` donne `0001`), puis la somme de ses chiffres.",
+                   "**Entrée:** une ligne de chiffres",
+                   "**Sortie:** 2 lignes : le nombre à l’envers, puis la somme des chiffres",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n2026\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n6202\n10\n```"],
+            inputs: ["2026"],
+            starter: "number = input()\n",
+            check: py`
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["2026"], "6202\n10")
+              TEST(["7"], "7\n7")
+              TEST(["123456789"], "987654321\n45")
+              TEST(["1000"], "0001\n1")`,
+            hint: "`for digit in number:` donne un caractère à la fois. Mettez chaque nouveau caractère **devant** : `reverse = digit + reverse`. `int(digit)` transforme `\"7\"` en `7` pour la somme.",
+            solution: py`
+              number = input()
+              reverse = ""
+              total = 0
+              for digit in number:
+                  reverse = digit + reverse
+                  total = total + int(digit)
+              print(reverse)
+              print(total)`})
+        ]},
+        {title: "Remplir une liste avec input()", blocks: [
+          exercise({title: "Bilan de la classe", level: 2,
+            task: ["La première ligne donne le nombre d’élèves `n`, puis viennent `n` notes, une par ligne. Affichez la moyenne, la meilleure note et la plus basse.",
+                   "**Entrée:** `n`, puis `n` notes (elles peuvent avoir des décimales)",
+                   "**Sortie:** 3 lignes, chacune avec **2 décimales** : moyenne, maximum, minimum",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n12\n8.5\n15\n10\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n11.38\n15.00\n8.50\n```"],
+            inputs: ["4", "12", "8.5", "15", "10"],
+            starter: "n = int(input())\ngrades = []\n",
+            check: py`
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4", "12", "8.5", "15", "10"], "11.38\n15.00\n8.50")
+              TEST(["1", "13"], "13.00\n13.00\n13.00")
+              TEST(["5", "20", "0", "10", "10", "7.25"], "9.45\n20.00\n0.00")
+              TEST(["3", "9.5", "9.5", "9.5"], "9.50\n9.50\n9.50")`,
+            hint: "Appelez `input()` dans une boucle `for i in range(n):` et ajoutez chaque note avec `append`, convertie avec `float`. Puis `sum`, `len`, `max`, `min`, et `{x:.2f}` dans une f-string.",
+            solution: py`
+              n = int(input())
+              grades = []
+              for i in range(n):
+                  grades.append(float(input()))
+              average = sum(grades) / len(grades)
+              print(f"{average:.2f}")
+              print(f"{max(grades):.2f}")
+              print(f"{min(grades):.2f}")`})
+        ]}
+      ]},
+
+      {title: "Niveau ★★★ · De vrais algorithmes", steps: [
+        {title: "Deux motifs mis ensemble", blocks: [
+          exercise({title: "Losange", level: 3,
+            task: ["Dessinez un losange : la pyramide de l’exercice 6 sur `n` lignes, puis la même pyramide à l’envers **sans répéter** la ligne la plus large. Au total : `2n − 1` lignes.",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 20)",
+                   "**Sortie:** `2n − 1` lignes : le losange",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n3\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n  *\n ***\n*****\n ***\n  *\n```"],
+            inputs: ["3"],
+            starter: "n = int(input())\n",
+            check: py`
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["3"], "  *\n ***\n*****\n ***\n  *")
+              TEST(["1"], "*")
+              TEST(["5"], "    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *")
+              TEST(["2"], " *\n***\n *")`,
+            hint: "Deux boucles l’une **après** l’autre. La seconde compte à rebours : `range(n - 1, 0, -1)`, avec la même formule pour les espaces et les étoiles.",
+            solution: py`
+              n = int(input())
+              for i in range(1, n + 1):
+                  print(" " * (n - i) + "*" * (2 * i - 1))
+              for i in range(n - 1, 0, -1):
+                  print(" " * (n - i) + "*" * (2 * i - 1))`})
+        ]},
+        {title: "Les lettres sont des nombres (séance 1) et %", blocks: [
+          exercise({title: "Le chiffre de César", level: 3,
+            task: ["Jules César cachait ses messages en avançant chaque lettre de `k` places dans l’alphabet. Après `Z` on recommence à `A` : avec `k = 3`, `X → A`, `Y → B`, `Z → C`.",
+                   "Codez le mot (lettres majuscules A–Z uniquement).",
+                   "**Entrée:** 2 lignes : le mot, puis `k` (0 ≤ k ≤ 100)",
+                   "**Sortie:** le mot codé",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\nPYTHON\n3\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\nSBWKRQ\n```"],
+            inputs: ["PYTHON", "3"],
+            starter: "word = input()\nk = int(input())\n",
+            check: py`
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["PYTHON", "3"], "SBWKRQ")
+              TEST(["XYZ", "3"], "ABC")
+              TEST(["NOUAKCHOTT", "13"], "ABHNXPUBGG")
+              TEST(["DATA", "26"], "DATA")`,
+            hint: "Transformez chaque lettre en position 0–25 : `ord(letter) - ord(\"A\")`. Ajoutez `k`, puis `% 26` ramène 26, 27… à 0, 1…. Enfin `chr(... + ord(\"A\"))`.",
+            explain: "`%` est l’opérateur « horloge » : comme 14 h c’est 2 h sur un cadran (14 % 12), la position 28 c’est la lettre 2 (28 % 26). Vous retrouverez souvent cette astuce.",
+            solution: py`
+              word = input()
+              k = int(input())
               secret = ""
               for letter in word:
-                  secret = secret + chr(ord(letter) + 1)
-              print(secret)
-              back = ""
-              for letter in secret:
-                  back = back + chr(ord(letter) - 1)
-              print(back)`})
+                  position = ord(letter) - ord("A")
+                  new_position = (position + k) % 26
+                  secret = secret + chr(new_position + ord("A"))
+              print(secret)`})
         ]},
-        {title: "Accumuler dans une liste", blocks: [
-          exercise({title: "Une semaine de ventes", level: 2,
-            task: ["Une petite boutique a noté ses ventes (en MRU) pour les 7 jours d’une semaine.",
-                   "Construisez la liste `running` : le total **depuis le premier jour**, jour après jour. La première valeur est 120, la deuxième 120 + 95 = 215, et ainsi de suite.",
-                   "Affichez une ligne par jour, comme : `Jour 2 : vendu 95, total 215`"],
-            starter: "sales = [120, 95, 143, 80, 210, 175, 60]\nrunning = []\ntotal = 0\n",
+        {title: "Le binaire à la main (séance 1)", blocks: [
+          exercise({title: "Un octet à la main", level: 3,
+            task: ["En séance 1, un octet c’est 8 bits. Écrivez le nombre `n` (0 à 255) sur **exactement 8 bits**, avec des zéros devant si besoin. `bin()` est **interdit** : calculez les bits vous-même.",
+                   "Méthode : `n % 2` est le dernier bit, puis `n // 2` l’enlève. Répétez 8 fois ; chaque nouveau bit se place **devant**.",
+                   "**Entrée:** un nombre entier `n` (0 ≤ n ≤ 255)",
+                   "**Sortie:** 8 caractères `0` ou `1`",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n45\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n00101101\n```"],
+            inputs: ["45"],
+            starter: "n = int(input())\nbits = \"\"\n",
             check: py`
-              check(running == [120, 215, 358, 438, 648, 823, 883], "running vaut [120, 215, 358, 438, 648, 823, 883]")
-              check("for " in CODE and "append" in CODE, "La liste est remplie par une boucle for avec append")
-              check(all(str(t) in OUTPUT for t in [215, 358, 438, 648, 823, 883]), "Le total de chaque jour est affiché")`,
-            hint: "Deux choses changent à chaque tour : `total` augmente, et vous l’ajoutez à `running` avec `append`. `range(len(sales))` donne les positions 0…6 ; le numéro du jour est `i + 1`.",
-            explain: "Ce « total cumulé » sert beaucoup en analyse de données. En séance 10, pandas le fera en un mot : `.cumsum()`.",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              check("bin(" not in CODE, "Pas de bin() : les bits sont calculés à la main")
+              TEST(["45"], "00101101")
+              TEST(["0"], "00000000")
+              TEST(["255"], "11111111")
+              TEST(["128"], "10000000")`,
+            hint: "`for i in range(8):` puis deux lignes : `bits = str(n % 2) + bits` et `n = n // 2`.",
+            explain: "C’est exactement ainsi que l’ordinateur range le nombre 45 dans un octet : 00101101 = 32 + 8 + 4 + 1.",
             solution: py`
-              sales = [120, 95, 143, 80, 210, 175, 60]
-              running = []
-              total = 0
-              for i in range(len(sales)):
-                  total = total + sales[i]
-                  running.append(total)
-                  print(f"Jour {i + 1} : vendu {sales[i]}, total {total}")
-              print(running)`})
+              n = int(input())
+              bits = ""
+              for i in range(8):
+                  bits = str(n % 2) + bits
+                  n = n // 2
+              print(bits)`})
         ]},
-        {title: "Statistiques avec des listes", blocks: [
-          exercise({title: "Moyenne, médiane et étendue", level: 2,
-            task: ["Les 7 notes d’un groupe sont dans `grades`. Calculez :",
-                   "- `average` : la moyenne ;",
-                   "- `median` : la valeur du **milieu** une fois les notes triées (avec 7 valeurs, elle est à la position `7 // 2`) ;",
-                   "- `spread` : la note la plus haute moins la plus basse.",
-                   "Affichez : `Moyenne : … / Médiane : … / Étendue : …`, avec la moyenne à 2 décimales."],
-            starter: "grades = [12, 8.5, 15, 10, 17, 9, 13.5]\n",
+        {title: "Le défi final", blocks: [
+          exercise({title: "Pyramide de nombres", level: 3,
+            task: ["Dessinez une pyramide de nombres : chaque ligne compte de 1 à `i`, puis redescend jusqu’à 1, et elle est centrée comme la pyramide de l’exercice 6.",
+                   "**Entrée:** un nombre entier `n` (1 ≤ n ≤ 9)",
+                   "**Sortie:** `n` lignes : la pyramide de nombres",
+                   "<p class=\"io-label\">Exemple : entrée</p>",
+                   "```\n4\n```",
+                   "<p class=\"io-label\">Exemple : sortie</p>",
+                   "```\n   1\n  121\n 12321\n1234321\n```"],
+            inputs: ["4"],
+            starter: "n = int(input())\n",
             check: py`
-              check(abs(average - 85 / 7) < 1e-9, "average vaut 85 / 7 (environ 12.14)")
-              check(median == 12, "median vaut 12 (le milieu des notes triées)")
-              check(spread == 8.5, "spread vaut 8.5 (17 − 8.5)")
-              check("12.14" in OUTPUT, "La moyenne est affichée avec 2 décimales : 12.14")
-              check("sorted(" in CODE or ".sort(" in CODE, "Les notes sont triées avec sorted()")`,
-            hint: "`sorted(grades)` donne une **nouvelle** liste triée. Son élément du milieu : `ordered[len(ordered) // 2]`. `max` et `min` donnent les extrêmes.",
-            explain: "Pourquoi la médiane ? Une note très mauvaise ou très bonne tire beaucoup la moyenne, mais bouge à peine la médiane. Les analystes regardent toujours les deux.",
+              check("for " in CODE, "Vous avez utilisé une boucle for")
+              TEST(["4"], "   1\n  121\n 12321\n1234321")
+              TEST(["1"], "1")
+              TEST(["9"], "        1\n       121\n      12321\n     1234321\n    123454321\n   12345654321\n  1234567654321\n 123456787654321\n12345678987654321")
+              TEST(["2"], " 1\n121")`,
+            hint: "Coupez chaque ligne en trois morceaux : les espaces (`n - i`), la partie qui monte (`1…i`), la partie qui descend (`i-1…1`). Construisez les deux parties de chiffres avec deux petites boucles.",
+            explain: "Chaque ligne se lit pareil dans les deux sens (1234321) : c’est un **palindrome**. Découper un motif difficile en petits morceaux, c’est la vraie compétence de ce TP.",
             solution: py`
-              grades = [12, 8.5, 15, 10, 17, 9, 13.5]
-              average = sum(grades) / len(grades)
-              ordered = sorted(grades)
-              median = ordered[len(ordered) // 2]
-              spread = max(grades) - min(grades)
-              print(f"Moyenne : {average:.2f} / Médiane : {median} / Étendue : {spread}")`})
-        ]}
-      ]},
-
-      {title: "Niveau ★★★ · De petits vrais programmes", steps: [
-        {title: "Une boucle dans une boucle, et split() (nouveau)", blocks: [
-          exercise({title: "Les sigles de l’informatique", level: 3,
-            task: ["**Nouvel outil :** `text.split()` coupe un texte à ses espaces et donne une **liste** de mots : `\"central processing unit\".split()` donne `[\"central\", \"processing\", \"unit\"]`.",
-                   "Pour chaque terme de `terms` (des mots de l’informatique, en anglais), construisez son sigle : la première lettre de chaque mot, en majuscule. Ajoutez-le à la liste `acronyms`.",
-                   "Affichez chacun comme : `CPU = central processing unit`"],
-            starter: "terms = [\"central processing unit\", \"random access memory\", \"solid state drive\",\n         \"universal serial bus\", \"graphics processing unit\"]\nacronyms = []\n",
-            check: py`
-              check(".split()" in CODE, "Vous avez utilisé .split()")
-              check(acronyms == ["CPU", "RAM", "SSD", "USB", "GPU"], "acronyms vaut [\"CPU\", \"RAM\", \"SSD\", \"USB\", \"GPU\"]")
-              check(all(a not in CODE for a in ["CPU", "RAM", "SSD", "USB", "GPU"]), "Les sigles sont construits par les boucles, pas tapés")
-              check("GPU = graphics processing unit" in OUTPUT, "Chaque sigle est affiché, comme GPU = graphics processing unit")`,
-            hint: "Deux boucles, l’une dans l’autre : celle du dehors parcourt les termes, celle du dedans les mots d’**un** terme. Commencez chaque terme par `short = \"\"`. `word[0]` est la première lettre.",
-            explain: "Regardez l’indentation : `short = \"\"` et `acronyms.append(short)` sont dans la boucle du dehors (une fois par terme) ; `short = short + …` est dans la boucle du dedans (une fois par mot).",
-            solution: py`
-              terms = ["central processing unit", "random access memory", "solid state drive",
-                       "universal serial bus", "graphics processing unit"]
-              acronyms = []
-              for term in terms:
-                  short = ""
-                  for word in term.split():
-                      short = short + word[0].upper()
-                  acronyms.append(short)
-                  print(short, "=", term)`})
-        ]},
-        {title: "Répéter du texte : un graphique en #", blocks: [
-          exercise({title: "Un diagramme en barres sans bibliothèque", level: 3,
-            task: ["Avant les vrais graphiques (séance 14), vous pouvez déjà en dessiner un avec du texte : `\"#\" * 5` donne `#####`.",
-                   "Pour chaque année, affichez une barre avec **un `#` par point de pourcentage** du taux de réussite au bac (arrondi avec `round()`), puis le taux, comme : `2014 | ######## 8.1`",
-                   "Sous le graphique, calculez `average` (le taux moyen) et affichez-le avec **1 décimale**."],
-            starter: "years = [2019, 2020, 2021, 2022, 2023, 2024, 2025]\nrates = [7.3, 14.5, 8.0, 12.0, 15.0, 22.1, 18.8]   # vrais taux de réussite au bac, en %\n",
-            check: py`
-              lines = OUTPUT.split("\n")
-              ok = True
-              for y, r in zip([2019, 2020, 2021, 2022, 2023, 2024, 2025], [7.3, 14.5, 8.0, 12.0, 15.0, 22.1, 18.8]):
-                  ok = ok and any(l.startswith(str(y)) and l.count("#") == round(r) for l in lines)
-              check(ok, "Une ligne par année, qui commence par l’année, avec round(rate) signes # (2024 : 22)")
-              check("zip(" in CODE or "range(" in CODE, "Les deux listes sont lues ensemble dans une boucle")
-              check(abs(average - 97.7 / 7) < 1e-9, "average est la moyenne des 7 taux")
-              check("14.0" in OUTPUT, "La moyenne est affichée avec 1 décimale : 14.0")`,
-            hint: "`for year, rate in zip(years, rates):` donne les deux valeurs ensemble. `\"#\" * round(rate)` est la barre. Pour une décimale : `{average:.1f}`.",
-            explain: "Avez-vous vu 2020 ? `round(14.5)` donne **14**, pas 15 : Python arrondit un .5 exact vers le nombre **pair** le plus proche. Bon à savoir avant d’arrondir des données.",
-            solution: py`
-              years = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
-              rates = [7.3, 14.5, 8.0, 12.0, 15.0, 22.1, 18.8]
-              for year, rate in zip(years, rates):
-                  bar = "#" * round(rate)
-                  print(f"{year} | {bar} {rate}")
-              average = sum(rates) / len(rates)
-              print(f"Moyenne : {average:.1f} %")`})
-        ]},
-        {title: "Deux listes ensemble : les vraies données du bac", blocks: [
-          exercise({title: "Onze ans de bac mauritanien", level: 3,
-            task: ["Voici les **vrais** résultats du bac de 2015 à 2025 : le nombre de candidats et le nombre d’admis.",
-                   "1. Construisez `rates` : le taux de réussite de chaque année en %, arrondi à **1 décimale** avec `round(x, 1)`.",
-                   "2. Construisez `changes` : à partir de 2016, le taux moins le taux de l’année d’avant, arrondi à 1 décimale. (2016 : 5.9 − 7.5 = −1.6, donc `changes` a 10 valeurs.)",
-                   "3. Calculez `best_jump` (la plus forte hausse en un an) et `total_admitted` (tous les admis des 11 années), et affichez une ligne par année plus ces deux résultats."],
-            starter: "years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]\ncandidates = [41986, 45026, 49993, 50045, 44717, 49755, 46587, 47251, 44861, 47217, 53148]\nadmitted = [3134, 2667, 3975, 6445, 3245, 7200, 3742, 5655, 6735, 10422, 10002]\n",
-            check: py`
-              want_rates = [7.5, 5.9, 8.0, 12.9, 7.3, 14.5, 8.0, 12.0, 15.0, 22.1, 18.8]
-              want_changes = [-1.6, 2.1, 4.9, -5.6, 7.2, -6.5, 4.0, 3.0, 7.1, -3.3]
-              check(len(rates) == 11 and all(abs(x - y) < 1e-6 for x, y in zip(rates, want_rates)), "rates a 11 valeurs : 7.5, 5.9, 8.0 … 18.8")
-              check(len(changes) == 10 and all(abs(x - y) < 1e-6 for x, y in zip(changes, want_changes)), "changes a 10 valeurs : -1.6, 2.1, 4.9 … -3.3")
-              check(abs(best_jump - 7.2) < 1e-6, "best_jump vaut 7.2 (de 2019 à 2020)")
-              check(total_admitted == 63222, "total_admitted vaut 63222")
-              check("22.1" not in CODE and "63222" not in CODE, "Les résultats sont calculés, pas tapés")`,
-            hint: "Taux : une boucle sur `zip(candidates, admitted)`. Variations : une boucle sur les **positions** `range(1, len(rates))`, en comparant `rates[i]` à `rates[i - 1]`. Puis `max` et `sum`.",
-            explain: "Vos taux sont exactement les taux officiels de `bac.csv`. En séance 10 vous ferez tout cela avec pandas en trois lignes ; maintenant vous savez ce que pandas fait à l’intérieur.",
-            solution: py`
-              years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
-              candidates = [41986, 45026, 49993, 50045, 44717, 49755, 46587, 47251, 44861, 47217, 53148]
-              admitted = [3134, 2667, 3975, 6445, 3245, 7200, 3742, 5655, 6735, 10422, 10002]
-
-              rates = []
-              for c, a in zip(candidates, admitted):
-                  rates.append(round(a / c * 100, 1))
-
-              changes = []
-              for i in range(1, len(rates)):
-                  changes.append(round(rates[i] - rates[i - 1], 1))
-
-              best_jump = max(changes)
-              total_admitted = sum(admitted)
-
-              for i in range(len(years)):
-                  print(f"{years[i]}: {rates[i]} %")
-              print("Plus forte hausse en un an :", best_jump, "points")
-              print("Admis 2015–2025 :", total_admitted)`})
-        ]},
-        {title: "input() dans une boucle : le défi final", blocks: [
-          exercise({title: "Une caisse enregistreuse", level: 3,
-            task: ["Écrivez une petite caisse enregistreuse. Elle demande d’abord **combien** de produits différents ont été achetés. Puis, pour chaque produit, elle demande son **nom**, son **prix** et la **quantité**.",
-                   "Pour chaque produit, affichez une ligne comme `2 x riz à 45.0 = 90.0 MRU`. À la fin, affichez le nombre d’articles et le total, comme `Articles : 9` et `TOTAL : 123.00 MRU`.",
-                   "Gardez le prix total dans `total` et le nombre d’articles dans `items`. Le correcteur répond : `3`, puis `pain`, `20`, `4`, puis `lait`, `35`, `2`, puis `thé`, `150`, `1`."],
-            inputs: ["3", "pain", "20", "4", "lait", "35", "2", "thé", "150", "1"],
-            starter: "n = int(input(\"Combien de produits ? \"))\ntotal = 0\nitems = 0\n",
-            check: py`
-              check(CODE.count("input(") >= 4 and "for " in CODE, "Les questions sont posées dans une boucle for")
-              check(items == 7, "items vaut 7 (4 + 2 + 1)")
-              check(abs(total - 300) < 1e-9, "total vaut 300 (80 + 70 + 150)")
-              check("300.00" in OUTPUT, "Le total est affiché avec 2 décimales : 300.00")
-              check(all(x in OUTPUT for x in ["80.0", "70.0", "150.0"]), "Une ligne par produit : 80.0, 70.0 et 150.0")`,
-            hint: "`for i in range(n):` répète les questions n fois. `input` donne toujours du **texte** : convertissez le prix avec `float(...)` et la quantité avec `int(...)`. Deux accumulateurs : `total` et `items`.",
-            solution: py`
-              n = int(input("Combien de produits ? "))
-              total = 0
-              items = 0
-              for i in range(n):
-                  name = input("Nom ? ")
-                  price = float(input("Prix ? "))
-                  qty = int(input("Quantité ? "))
-                  line = price * qty
-                  print(f"{qty} x {name} à {price} = {line} MRU")
-                  total = total + line
-                  items = items + qty
-              print(f"Articles : {items}")
-              print(f"TOTAL : {total:.2f} MRU")`})
+              n = int(input())
+              for i in range(1, n + 1):
+                  up = ""
+                  for j in range(1, i + 1):
+                      up = up + str(j)
+                  down = ""
+                  for j in range(i - 1, 0, -1):
+                      down = down + str(j)
+                  print(" " * (n - i) + up + down)`})
         ]}
       ]},
 
       {title: "Bilan", steps: [
         {title: "Comment ça s’est passé ?", blocks: [
-          text("- Exercices **1–5** réussis : vous maîtrisez les valeurs, les calculs et le texte propre.",
-               "- Exercices **6–10** réussis : vous savez combiner texte, listes et boucles.",
-               "- Exercices **11–14** réussis : vous savez déjà écrire de petits vrais programmes. Bravo !"),
-          note('ele', "Pas fini ? Continuez à la maison : votre code reste enregistré. Lisez les indices avant les solutions.")
+          text("- Exercices **1–5** : vous savez transformer un dessin simple en boucle.",
+               "- Exercices **6–10** : vous savez trouver une formule et imbriquer deux boucles.",
+               "- Exercices **11–14** : vous savez découper un problème difficile en petits morceaux. C’est ce que font les programmeurs toute la journée !"),
+          note('ele', "Pas fini ? Continuez à la maison : votre code reste enregistré dans ce navigateur. Lisez l’indice avant la solution.")
         ]}
       ]}
     ]

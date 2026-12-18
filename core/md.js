@@ -1,6 +1,7 @@
 /* Tiny Markdown for lesson text. Each argument given to text() / note() is one line.
    Supported:  **bold**  *italic*  `code`  [link](url)
                "- item"  "1. item"  "### Heading"  "> quote"  "| a | b |" tables
+               "```" … "```"  a block shown exactly as typed (spaces kept), e.g. a program's input or output
    Raw HTML is allowed too. */
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -18,7 +19,7 @@
 
   function render(lines) {
     const out = [];
-    let list = null, table = null;
+    let list = null, table = null, pre = null;
     const flush = () => {
       if (list) { out.push('<' + list.tag + '>' + list.items.map(i => '<li>' + inline(i) + '</li>').join('') + '</' + list.tag + '>'); list = null; }
       if (table) {
@@ -31,6 +32,12 @@
     lines.flatMap(l => String(l).split('\n')).forEach(raw => {
       const l = raw.trimEnd();
       let m;
+      if (pre) {
+        if (/^\s*```\s*$/.test(l)) { out.push('<pre class="md-pre" dir="ltr">' + esc(pre.join('\n')) + '</pre>'); pre = null; }
+        else pre.push(l);
+        return;
+      }
+      if (/^\s*```/.test(l)) { flush(); pre = []; return; }
       if (/^\|/.test(l)) { if (list) flush(); (table = table || []).push(l); return; }
       if (table) flush();
       if ((m = l.match(/^\s*[-•]\s+(.*)$/))) { if (!list || list.tag !== 'ul') { flush(); list = {tag: 'ul', items: []}; } list.items.push(m[1]); return; }
@@ -42,6 +49,7 @@
       out.push(/^\s*</.test(l) ? l : '<p>' + inline(l) + '</p>');
     });
     flush();
+    if (pre) out.push('<pre class="md-pre" dir="ltr">' + esc(pre.join('\n')) + '</pre>');
     return out.join('');
   }
 

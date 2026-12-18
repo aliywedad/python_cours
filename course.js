@@ -150,10 +150,10 @@ window.COURSE = {
   },
   tps: [
     {id: 'tp1', file: 'tp1-basics.js', status: 'ready',
-      title: {en: 'Values, text, lists and loops', fr: 'Valeurs, texte, listes et boucles', ar: 'القيم والنصوص والقوائم والحلقات'},
-      gist: {en: '14 exercises on classes 1, 2, 3 and 5: bytes, calculations, strings, f-strings, input, lists and loops.',
-        fr: '14 exercices sur les séances 1, 2, 3 et 5 : octets, calculs, chaînes, f-strings, input, listes et boucles.',
-        ar: '14 تمرينًا على الحصص 1 و2 و3 و5: البايتات، الحساب، النصوص، f-strings، ‏input، القوائم والحلقات.'},
+      title: {en: 'Patterns and algorithms', fr: 'Motifs et algorithmes', ar: 'الأنماط والخوارزميات'},
+      gist: {en: '14 programs on classes 1, 2, 3 and 5: star triangles, pyramids, number patterns, Caesar cipher, binary by hand. Tested like an online judge.',
+        fr: '14 programmes sur les séances 1, 2, 3 et 5 : triangles d’étoiles, pyramides, motifs de nombres, chiffre de César, binaire à la main. Testés comme par un juge en ligne.',
+        ar: '14 برنامجًا على الحصص 1 و2 و3 و5: مثلثات من النجوم، أهرام، أنماط أرقام، شيفرة قيصر، النظام الثنائي باليد. تُختبر كما يفعل حَكَم إلكتروني.'},
       bridge: {en: '**Before this TP:** classes 1, 2, 3 and 5. **Today:** no new lesson. You solve 14 problems alone, from easy to hard, and the computer checks each answer.',
         fr: '**Avant ce TP :** les séances 1, 2, 3 et 5. **Aujourd’hui :** pas de nouveau cours. Vous résolvez seuls 14 problèmes, du plus facile au plus difficile, et l’ordinateur vérifie chaque réponse.',
         ar: '**قبل هذا الـTP:** الحصص 1 و2 و3 و5. **اليوم:** لا درس جديد. تحلّ وحدك 14 مسألة، من الأسهل إلى الأصعب، والحاسوب يتحقق من كل إجابة.'}}

@@ -11,7 +11,7 @@ cd course
 ```
 
 The server tells browsers to check for new versions, so your edits appear on the next reload.
-If you change files in `core/` or `assets/` and a browser still shows the old version, raise the `?v=3` number in `index.html`.
+If you change files in `core/` or `assets/` and a browser still shows the old version, raise the `?v=5` number in `index.html`.
 
 Python needs **internet the first time** it loads (about 15 s). The browser caches it after that.
 
@@ -91,7 +91,7 @@ Course.session({
 
 | Block | What it does |
 |---|---|
-| `text('line', 'line', …)` | Text. One argument per line. Supports `**bold**`, `*italic*`, `` `code` ``, `[link](url)`, `- list`, `1. list`, `### heading`, `> quote`, `| tables |` (do not put a `|` inside a table cell) |
+| `text('line', 'line', …)` | Text. One argument per line. Supports `**bold**`, `*italic*`, `` `code` ``, `[link](url)`, `- list`, `1. list`, `### heading`, `> quote`, `| tables |` (do not put a `|` inside a table cell), and a block between two lines of three backticks, shown exactly as typed (for a program's input and output) |
 | `code(py\`…\`, {title, note, inputs, expectError})` | Editable cell with ▶ Run. Variables are shared between the cells of a session, like Jupyter |
 | `quiz({q, options: [{t, ok, why}]})` | Multiple choice. Give one `ok: true`. Each `why` explains **that** option |
 | `predict({code, options, q})` | "What will this print?" Students choose, then run the real code |
@@ -109,6 +109,7 @@ Write Python inside `` py`…` `` so you can indent it with the JavaScript aroun
 - `check(condition, "message")`: one line in the checklist (✓ or ✗), written in the language of the file
 - `OUTPUT`: everything the student's code printed
 - `CODE`: the student's code as text (for example, to forbid `sum(`)
+- `TEST(["4"], "   *\n  ***")`: runs the student's program **again** with these inputs and compares what it prints with the expected text (spaces at the end of a line are ignored). The student sees ✓, or the expected and the printed output side by side. This is how the TP exercises are checked.
 - for charts: `plt.gca()` is the student's chart (`get_title()`, `patches` = bars, `get_lines()`…)
 
 If the student's code is missing a variable the check uses, they see (in their language):
@@ -132,7 +133,7 @@ If the student's code is missing a variable the check uses, they see (in their l
 TPs are exercise sessions with no new lesson. They appear in their own **Practical work (TP)** section at the end of the plan (the **TP** link in the header goes there) and are numbered TP 1, TP 2…
 
 - The list is `tps` in `course.js` (same fields as a class). The files are `sessions/<lang>/tp1-basics.js`, written like a class.
-- **TP 1** (`tp1-basics.js`): 14 exercises on classes 1, 2, 3 and 5. Exercises 1–5 are ★, 6–10 are ★★ and 11–14 are ★★★. One exercise per step, so the step menu jumps straight to any exercise. No exercise needs `if`. Exercise 11 introduces `.split()`.
+- **TP 1** (`tp1-basics.js`): 14 judge-style programs on classes 1, 2, 3 and 5 (star triangles, pyramid, diamond, Floyd's triangle, multiplication grid, Caesar cipher, binary by hand…). Each one reads `input()` and must print an exact output; **Check** runs it on 4 tests (the example + 3 hidden inputs). Exercises 1–5 are ★, 6–10 are ★★ and 11–14 are ★★★. One exercise per step, so the step menu jumps straight to any exercise. No exercise needs `if`.
 - To add TP 2: write `sessions/en/tp2-….js` with `id: 'tp2'`, then add a line to `tps` in `course.js`.
 
 ## Datasets
