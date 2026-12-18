@@ -137,5 +137,25 @@ window.COURSE = {
       bridge: {en: '**Last time:** the full workflow and your project. **Today:** you present it, then review the whole course.',
         fr: '**La dernière fois :** la démarche complète et votre projet. **Aujourd’hui :** vous le présentez, puis vous révisez tout le cours.',
         ar: '**في المرة الماضية:** المنهجية الكاملة ومشروعك. **اليوم:** تقدّمه، ثم تراجع المقرر كله.'}}
+  ],
+
+  /* ---------- Practical work (TP) ----------
+     Shown in their own section at the end of the plan and numbered TP 1, TP 2…
+     Each TP lives in sessions/<lang>/<file>, like a class. */
+  tpSection: {
+    title: {en: 'Practical work (TP)', fr: 'Travaux pratiques (TP)', ar: 'الأعمال التطبيقية (TP)'},
+    gist: {en: 'Exercise sessions with automatic checks, from easy to hard. Each TP revises several classes.',
+      fr: 'Des séances d’exercices corrigés automatiquement, du plus facile au plus difficile. Chaque TP révise plusieurs séances.',
+      ar: 'حصص تمارين تُصحَّح آليًا، من الأسهل إلى الأصعب. كل TP يراجع عدة حصص.'}
+  },
+  tps: [
+    {id: 'tp1', file: 'tp1-basics.js', status: 'ready',
+      title: {en: 'Values, text, lists and loops', fr: 'Valeurs, texte, listes et boucles', ar: 'القيم والنصوص والقوائم والحلقات'},
+      gist: {en: '14 exercises on classes 1, 2, 3 and 5: bytes, calculations, strings, f-strings, input, lists and loops.',
+        fr: '14 exercices sur les séances 1, 2, 3 et 5 : octets, calculs, chaînes, f-strings, input, listes et boucles.',
+        ar: '14 تمرينًا على الحصص 1 و2 و3 و5: البايتات، الحساب، النصوص، f-strings، ‏input، القوائم والحلقات.'},
+      bridge: {en: '**Before this TP:** classes 1, 2, 3 and 5. **Today:** no new lesson. You solve 14 problems alone, from easy to hard, and the computer checks each answer.',
+        fr: '**Avant ce TP :** les séances 1, 2, 3 et 5. **Aujourd’hui :** pas de nouveau cours. Vous résolvez seuls 14 problèmes, du plus facile au plus difficile, et l’ordinateur vérifie chaque réponse.',
+        ar: '**قبل هذا الـTP:** الحصص 1 و2 و3 و5. **اليوم:** لا درس جديد. تحلّ وحدك 14 مسألة، من الأسهل إلى الأصعب، والحاسوب يتحقق من كل إجابة.'}}
   ]
 };

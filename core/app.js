@@ -17,6 +17,7 @@
   /* ---------------- header ---------------- */
   document.querySelector('[data-t="nav.plan"]').textContent = T('nav.plan');
   document.querySelector('[data-t="nav.data"]').textContent = T('nav.data');
+  document.querySelector('[data-t="nav.tp"]').textContent = T('nav.tp');
   document.querySelector('.brand-name').textContent = P(C.title);
   const sel = document.querySelector('.lang-select');
   sel.setAttribute('aria-label', T('nav.lang'));
@@ -32,6 +33,12 @@
   const pkey = id => LANG + ':' + id;
   // Class number = position in course.js (the first class is 1). The file names (s00, s01…) never change.
   const numOf = s => C.sessions.indexOf(s) + 1;
+  // Practical work (TP) has its own list and numbering: TP 1, TP 2…
+  const TPS = C.tps || [];
+  const isTP = s => TPS.includes(s);
+  const listOf = s => isTP(s) ? TPS : C.sessions;
+  const labelOf = s => isTP(s) ? 'TP ' + (TPS.indexOf(s) + 1) : T('lesson.session') + ' ' + numOf(s);
+  const findAny = id => C.sessions.find(x => x.id === id) || TPS.find(x => x.id === id);
   const prog = id => (store[pkey(id)] = store[pkey(id)] || {seen: 0, total: 0, done: {}, code: {}, exTotal: 0});
 
   /* ---------------- loading session files ---------------- */
@@ -59,11 +66,11 @@
   function home() {
     document.title = P(C.title);
     bar.style.width = '0';
-    const phase = p => {
-      const list = C.sessions.filter(s => s.phase === p.id);
-      return '<section class="phase"><h2>' + esc(P(p.title)) + '</h2><p class="phase-gist">' + esc(P(p.gist)) + '</p><ol class="plan">' +
+    const phase = (p, list) => {
+      list = list || C.sessions.filter(s => s.phase === p.id);
+      return '<section class="phase' + (p.id === 'tp' ? ' phase-tp' : '') + '" id="phase-' + p.id + '"><h2>' + esc(P(p.title)) + '</h2><p class="phase-gist">' + esc(P(p.gist)) + '</p><ol class="plan">' +
         list.map(s => {
-          const n = numOf(s), pg = store[pkey(s.id)], pct = pg && pg.total ? Math.round(100 * pg.seen / pg.total) : 0;
+          const n = isTP(s) ? 'TP' + (TPS.indexOf(s) + 1) : numOf(s), pg = store[pkey(s.id)], pct = pg && pg.total ? Math.round(100 * pg.seen / pg.total) : 0;
           const exd = pg ? Object.keys(pg.done || {}).length : 0;
           const inner = '<span class="plan-num">' + n + '</span>' +
             '<span class="plan-body"><span class="plan-title">' + esc(P(s.title)) + '</span><span class="plan-gist">' + esc(P(s.gist)) + '</span>' +
@@ -84,7 +91,8 @@
       '<div>' + M.mascot('bug', 48) + '<p>' + T('home.bug') + '</p></div>' +
       '<div>' + M.mascot('ele', 48) + '<p>' + T('home.ele') + '</p></div>' +
       '</div><p class="how-foot">' + T('home.foot') + ' <a href="#/data">' + T('home.datasets') + '</a></p></section>' +
-      C.phases.map(phase).join('') + '</main>';
+      C.phases.map(p => phase(p)).join('') +
+      (TPS.length ? phase(Object.assign({id: 'tp'}, C.tpSection), TPS) : '') + '</main>';
     scrollTo(0, 0);
   }
 
@@ -115,7 +123,7 @@
   /* ---------------- session page ---------------- */
   let current = null;
   async function session(id, start) {
-    const s = C.sessions.find(x => x.id === id);
+    const s = findAny(id);
     if (!s) return home();
     app.innerHTML = '<main class="lesson"><p class="muted">' + T('lesson.loading') + '</p></main>';
     let got;
@@ -131,8 +139,7 @@
 
   function render(s, def, fallback, start) {
     const pg = prog(s.id);
-    const n = numOf(s);
-    document.title = T('lesson.session') + ' ' + n + ' · ' + P(s.title) + ' · ' + P(C.short);
+    document.title = labelOf(s) + ' · ' + P(s.title) + ' · ' + P(C.short);
     PY.preload();
     let nsPromise = null;
     current = {id: s.id};
@@ -155,7 +162,7 @@
 
     app.innerHTML = '<main class="lesson">' +
       (fallback ? '<p class="fallback-note">' + T('lesson.fallback') + '</p>' : '') +
-      '<div class="lesson-head"><span class="badge">' + T('lesson.session') + ' ' + n + '</span><span class="muted">' + esc(C.sessionLength) + '</span>' +
+      '<div class="lesson-head"><span class="badge' + (isTP(s) ? ' badge-tp' : '') + '">' + esc(labelOf(s)) + '</span><span class="muted">' + esc(C.sessionLength) + '</span>' +
       '<h1>' + esc(P(s.title)) + '</h1>' + (def.intro ? '<p class="lesson-intro">' + MD.inline(def.intro) + '</p>' : '') +
       (s.bridge ? '<div class="bridge">' + MD.inline(P(s.bridge)) + '</div>' : '') +
       (def.goals ? '<div class="goals"><b>' + T('lesson.byEnd') + '</b><ul>' + def.goals.map(g => '<li>' + MD.inline(g) + '</li>').join('') + '</ul></div>' : '') +
@@ -187,7 +194,7 @@
     pg.exTotal = ctx.exNumber() - 1 + host.querySelectorAll('.exercise.homework').length;
     save();
 
-    const k = C.sessions.indexOf(s), prev = C.sessions[k - 1], next = C.sessions[k + 1];
+    const L = listOf(s), k = L.indexOf(s), prev = L[k - 1], next = L[k + 1];
     const card = (x, dir) => !x ? '<span></span>' : '<a class="nav-card ' + dir + '" href="#/' + x.id + '"><small>' + (dir === 'next' ? T('lesson.next') : T('lesson.prev')) + '</small><b>' + esc(P(x.title)) + '</b></a>';
     foot.innerHTML = '<div class="end">' + M.mascot('pip', 64) + '<div><h3>' + T('lesson.end') + '</h3><p>' + T('lesson.endEx') + ': <b class="end-ex"></b>. ' +
       T('lesson.endQ') + ': <b class="end-q"></b>. ' + T('lesson.saved') + '</p></div></div>' +
@@ -288,6 +295,7 @@
     const h = location.hash.replace(/^#\/?/, '');
     if (!h) home();
     else if (h === 'data') data();
+    else if (h === 'tp') { home(); const t = document.getElementById('phase-tp'); t && t.scrollIntoView(); }
     else { const [id, n] = h.split('/'); session(id, parseInt(n, 10) || 0); }
   }
   addEventListener('hashchange', route);

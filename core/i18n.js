@@ -10,7 +10,7 @@
 
   const S = {
     en: {
-      'nav.plan': 'Plan', 'nav.data': 'Data', 'nav.lang': 'Language',
+      'nav.plan': 'Plan', 'nav.data': 'Data', 'nav.tp': 'TP', 'nav.lang': 'Language',
       'py.idle': 'Python sleeping', 'py.loading': 'Loading Python…', 'py.ready': 'Python ready', 'py.error': 'Python offline',
       'py.loadingMsg': 'Loading Python… (first time only, about 15 s)', 'py.libs': 'Loading libraries…',
       'py.downloadFail': 'Could not download Python. Check your internet connection, then try again.',
@@ -56,7 +56,7 @@
       'err.ModuleNotFoundError': 'This library is not available here.'
     },
     fr: {
-      'nav.plan': 'Plan', 'nav.data': 'Données', 'nav.lang': 'Langue',
+      'nav.plan': 'Plan', 'nav.data': 'Données', 'nav.tp': 'TP', 'nav.lang': 'Langue',
       'py.idle': 'Python en veille', 'py.loading': 'Chargement de Python…', 'py.ready': 'Python prêt', 'py.error': 'Python hors ligne',
       'py.loadingMsg': 'Chargement de Python… (la première fois seulement, environ 15 s)', 'py.libs': 'Chargement des bibliothèques…',
       'py.downloadFail': 'Impossible de télécharger Python. Vérifiez votre connexion internet, puis réessayez.',
@@ -102,7 +102,7 @@
       'err.ModuleNotFoundError': 'Cette bibliothèque n’est pas disponible ici.'
     },
     ar: {
-      'nav.plan': 'الخطة', 'nav.data': 'البيانات', 'nav.lang': 'اللغة',
+      'nav.plan': 'الخطة', 'nav.data': 'البيانات', 'nav.tp': 'TP', 'nav.lang': 'اللغة',
       'py.idle': 'بايثون في وضع الانتظار', 'py.loading': 'جارٍ تحميل بايثون…', 'py.ready': 'بايثون جاهز', 'py.error': 'بايثون غير متصل',
       'py.loadingMsg': 'جارٍ تحميل بايثون… (في المرة الأولى فقط، حوالي 15 ثانية)', 'py.libs': 'جارٍ تحميل المكتبات…',
       'py.downloadFail': 'تعذّر تنزيل بايثون. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.',

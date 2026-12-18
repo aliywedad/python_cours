@@ -127,6 +127,14 @@ If the student's code is missing a variable the check uses, they see (in their l
 2. Add a line to `sessions` in `course.js` with the same `id`, the `file` name, titles in 3 languages and a `bridge` (last time → today).
 3. Translate it into `sessions/fr/` and `sessions/ar/` when you are ready.
 
+## Practical work (TP)
+
+TPs are exercise sessions with no new lesson. They appear in their own **Practical work (TP)** section at the end of the plan (the **TP** link in the header goes there) and are numbered TP 1, TP 2…
+
+- The list is `tps` in `course.js` (same fields as a class). The files are `sessions/<lang>/tp1-basics.js`, written like a class.
+- **TP 1** (`tp1-basics.js`): 14 exercises on classes 1, 2, 3 and 5. Exercises 1–5 are ★, 6–10 are ★★ and 11–14 are ★★★. One exercise per step, so the step menu jumps straight to any exercise. No exercise needs `if`. Exercise 11 introduces `.split()`.
+- To add TP 2: write `sessions/en/tp2-….js` with `id: 'tp2'`, then add a line to `tps` in `course.js`.
+
 ## Datasets
 
 | File | Content |
